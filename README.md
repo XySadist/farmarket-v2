@@ -1,5 +1,7 @@
 # Farmarket v2.0 — Earthy Botanical Redesign
 
+**Live Demo:** https://farmarket-v2.raflymuhammad4498.workers.dev
+
 Pengembangan ulang (*revamp*) proyek capstone **SIB Dicoding Cycle 6 — Team `C624-PS147`** (*Green Economy & Green Job*) menjadi **platform edukasi sayuran, panduan gizi, dan snapshot acuan harga pasar** berbasis **Astro + Tailwind CSS v4 + TypeScript**.
 
 ## Perubahan Desain Utama (Edisi Earthy Botanical)
