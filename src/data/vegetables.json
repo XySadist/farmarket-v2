@@ -1,0 +1,400 @@
+[
+  {
+    "id": "bayam-hijau-organik",
+    "name": "Bayam Hijau Organik",
+    "category": "Sayuran Daun",
+    "priceInfo": {
+      "amount": 8000,
+      "unit": "250 gr / ikat",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/bayam-hijau.webp",
+    "shortDesc": "Bayam segar bebas pestisida dengan daun lembut dan rasa manis alami.",
+    "originNote": "Termasuk sayuran daun yang cepat dipanen dan mudah tumbuh di dataran rendah maupun pekarangan rumah.",
+    "benefitTags": [
+      "anemia",
+      "zat besi",
+      "mata",
+      "pencernaan"
+    ],
+    "benefits": [
+      "Tinggi zat besi untuk membantu mencegah anemia",
+      "Sumber vitamin A, C, dan K",
+      "Baik untuk kesehatan pencernaan"
+    ],
+    "storageTip": "Bungkus dengan tisu dapur kering, masukkan wadah tertutup di chiller (tahan 3–4 hari).",
+    "cookingIdeas": [
+      "Sayur bening bayam jagung",
+      "Tumis bayam bawang putih",
+      "Campuran telur dadar sayur"
+    ]
+  },
+  {
+    "id": "brokoli-organik",
+    "name": "Brokoli Organik",
+    "category": "Sayuran Daun",
+    "priceInfo": {
+      "amount": 18000,
+      "unit": "500 gr",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/brokoli.webp",
+    "shortDesc": "Kuntum padat hijau tua, dipanen pagi hari dengan tekstur renyah saat ditumis.",
+    "originNote": "Berasal dari kawasan Laut Tengah dan dibudidayakan sejak masa Romawi kuno sebagai salah satu sayuran padat nutrisi.",
+    "benefitTags": [
+      "imun",
+      "tulang",
+      "serat",
+      "antioksidan"
+    ],
+    "benefits": [
+      "Kaya vitamin C yang mendukung sistem kekebalan tubuh",
+      "Tinggi vitamin K dan kalsium untuk kesehatan tulang",
+      "Mengandung senyawa sulforaphane sebagai antioksidan"
+    ],
+    "storageTip": "Jangan dicuci sebelum disimpan. Bungkus kertas atau plastik berlubang di laci sayur kulkas (tahan 5–6 hari).",
+    "cookingIdeas": [
+      "Tumis brokoli saus tiram",
+      "Sup krim brokoli hangat",
+      "Brokoli panggang bawang putih"
+    ]
+  },
+  {
+    "id": "kangkung-organik",
+    "name": "Kangkung Organik",
+    "category": "Sayuran Daun",
+    "priceInfo": {
+      "amount": 6000,
+      "unit": "250 gr / ikat",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/kangkung.webp",
+    "shortDesc": "Batang muda renyah dan daun hijau segar tanpa residu kimia sintetis.",
+    "originNote": "Populer di Asia Tenggara karena tumbuh subur di iklim tropis dan serbaguna untuk masakan tumis harian.",
+    "benefitTags": [
+      "anemia",
+      "zat besi",
+      "mata",
+      "kalsium"
+    ],
+    "benefits": [
+      "Sumber zat besi dan kalsium",
+      "Rendah kalori untuk menu harian",
+      "Kaya vitamin A untuk kesehatan mata"
+    ],
+    "storageTip": "Potong sedikit bagian akar, bungkus kertas atau koran lembap, simpan tegak di kulkas (tahan 2–3 hari).",
+    "cookingIdeas": [
+      "Cah kangkung terasi",
+      "Tumis kangkung bawang putih cabai",
+      "Plecing kangkung sambal tomat"
+    ]
+  },
+  {
+    "id": "wortel-brastagi-organik",
+    "name": "Wortel Organik",
+    "category": "Buah & Umbi",
+    "priceInfo": {
+      "amount": 14000,
+      "unit": "500 gr",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/wortel.webp",
+    "shortDesc": "Warna oranye cerah dengan rasa manis alami, cocok untuk sup maupun jus.",
+    "originNote": "Wortel lokal berkualitas umumnya ditanam di dataran tinggi yang sejuk seperti kawasan Berastagi atau Dieng.",
+    "benefitTags": [
+      "mata",
+      "kulit",
+      "serat",
+      "vitamin a"
+    ],
+    "benefits": [
+      "Tinggi beta-karoten (vitamin A) untuk kesehatan mata",
+      "Baik untuk kesehatan kulit",
+      "Sumber serat larut yang mendukung pencernaan"
+    ],
+    "storageTip": "Potong daun bagian atas jika ada, simpan dalam wadah tertutup beralas tisu kering di kulkas (tahan 2 minggu).",
+    "cookingIdeas": [
+      "Sayur sop rumahan",
+      "Orak-arik wortel buncis",
+      "Jus wortel apel segar"
+    ]
+  },
+  {
+    "id": "tomat-merah-organik",
+    "name": "Tomat Merah Organik",
+    "category": "Buah & Umbi",
+    "priceInfo": {
+      "amount": 12000,
+      "unit": "500 gr",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/tomat.webp",
+    "shortDesc": "Daging tebal, kadar air seimbang, dan rasa asam segar alami.",
+    "originNote": "Berasal dari Amerika Selatan sebelum menyebar ke seluruh dunia dan menjadi bahan dasar penting masakan Nusantara.",
+    "benefitTags": [
+      "antioksidan",
+      "imun",
+      "jantung",
+      "vitamin c"
+    ],
+    "benefits": [
+      "Kaya likopen sebagai antioksidan alami",
+      "Sumber vitamin C dan kalium",
+      "Membantu mendukung kesehatan jantung"
+    ],
+    "storageTip": "Simpan di suhu ruang dengan posisi tangkai menghadap ke bawah agar tidak cepat keriput (tahan 4–5 hari).",
+    "cookingIdeas": [
+      "Sambal tomat terasi",
+      "Telur tumis tomat ala rumahan",
+      "Pelengkap sup dan soto"
+    ]
+  },
+  {
+    "id": "kentang-dieng-organik",
+    "name": "Kentang Organik",
+    "category": "Buah & Umbi",
+    "priceInfo": {
+      "amount": 16000,
+      "unit": "1 kg",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/kentang.webp",
+    "shortDesc": "Tekstur pulen tidak berair, kulit tipis bersih dan cocok untuk berbagai olahan.",
+    "originNote": "Umbi dataran tinggi yang menjadi sumber karbohidrat alternatif nasi yang mengenyangkan.",
+    "benefitTags": [
+      "energi",
+      "serat",
+      "kalium",
+      "pencernaan"
+    ],
+    "benefits": [
+      "Sumber karbohidrat kompleks untuk energi tahan lama",
+      "Mengandung kalium dan vitamin B6",
+      "Memberi rasa kenyang lebih lama"
+    ],
+    "storageTip": "Simpan di tempat sejuk, kering, dan gelap (hindari kulkas agar pati tidak berubah menjadi gula).",
+    "cookingIdeas": [
+      "Perkedel kentang ayam",
+      "Sambal goreng kentang ati",
+      "Kentang panggang rosemary"
+    ]
+  },
+  {
+    "id": "bawang-merah-organik",
+    "name": "Bawang Merah Organik",
+    "category": "Bumbu & Rempah",
+    "priceInfo": {
+      "amount": 11000,
+      "unit": "250 gr",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/bawang-merah.webp",
+    "shortDesc": "Aroma harum tajam saat ditumis, umbi padat dan kering sempurna.",
+    "originNote": "Salah satu komoditas bumbu strategis utama di pasar Indonesia yang harganya kerap berubah mengikuti musim panen.",
+    "benefitTags": [
+      "imun",
+      "antioksidan",
+      "antibakteri"
+    ],
+    "benefits": [
+      "Mengandung flavonoid quercetin sebagai antioksidan",
+      "Memiliki sifat antibakteri alami",
+      "Penyedap dasar hampir seluruh masakan Nusantara"
+    ],
+    "storageTip": "Simpan dalam jaring terbuka atau wadah berlubang di suhu ruang kering (tahan 3–4 minggu).",
+    "cookingIdeas": [
+      "Bawang goreng renyah",
+      "Bumbu dasar tumisan",
+      "Sambal matah segar"
+    ]
+  },
+  {
+    "id": "jahe-merah-organik",
+    "name": "Jahe Merah Organik",
+    "category": "Bumbu & Rempah",
+    "priceInfo": {
+      "amount": 15000,
+      "unit": "250 gr",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/jahe-merah.webp",
+    "shortDesc": "Rimpang pedas hangat dengan aroma khas, ideal untuk masakan dan wedang.",
+    "originNote": "Rimpang tradisional Indonesia dengan kandungan minyak atsiri lebih kuat dibanding jahe gajah.",
+    "benefitTags": [
+      "imun",
+      "antioksidan",
+      "pencernaan",
+      "hangat"
+    ],
+    "benefits": [
+      "Membantu menghangatkan tubuh secara alami",
+      "Meredakan rasa mual dan tidak nyaman di perut",
+      "Kaya gingerol dengan sifat antioksidan dan anti-inflamasi"
+    ],
+    "storageTip": "Simpan di tempat sejuk kering atau bungkus rapat tisu kering di laci kulkas (tahan 2–3 minggu).",
+    "cookingIdeas": [
+      "Wedang jahe serai madu",
+      "Bumbu soto & semur",
+      "Marinasi ayam atau ikan"
+    ]
+  },
+  {
+    "id": "paket-sup-harian",
+    "name": "Paket Sayur Sop Organik",
+    "category": "Organik Paket",
+    "priceInfo": {
+      "amount": 20000,
+      "unit": "1 paket (±600 gr)",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/paket-sop.webp",
+    "shortDesc": "Isi lengkap wortel, kentang, buncis, kol, daun bawang, dan seledri siap masak.",
+    "benefitTags": [
+      "serat",
+      "imun",
+      "mata",
+      "energi"
+    ],
+    "benefits": [
+      "Praktis untuk 3–4 porsi masakan keluarga",
+      "Kombinasi serat, karbohidrat, dan vitamin beragam",
+      "Hemat waktu perencanaan belanja harian"
+    ],
+    "storageTip": "Pisahkan daun bawang dan seledri ke wadah bertisu kering. Masak dalam 2–3 hari untuk kesegaran maksimal.",
+    "cookingIdeas": [
+      "Sayur sop ayam bening",
+      "Sup makaroni sayur",
+      "Tumis sayuran campur"
+    ]
+  },
+  {
+    "id": "paket-salad-segar",
+    "name": "Paket Salad Hijau Organik",
+    "category": "Organik Paket",
+    "priceInfo": {
+      "amount": 24000,
+      "unit": "1 paket (±400 gr)",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/paket-salad.webp",
+    "shortDesc": "Mix selada hijau, selada merah, timun Jepang, dan tomat ceri siap cuci.",
+    "benefitTags": [
+      "serat",
+      "antioksidan",
+      "kulit",
+      "pencernaan"
+    ],
+    "benefits": [
+      "Tinggi serat dan kadar air untuk hidrasi tubuh",
+      "Ditanam minim residu sehingga cocok untuk konsumsi segar",
+      "Mendukung pola makan harian yang seimbang"
+    ],
+    "storageTip": "Cuci hanya saat akan dimakan. Simpan dalam wadah kedap udara berlapis tisu kering (tahan 3 hari).",
+    "cookingIdeas": [
+      "Salad dressing wijen sangrai",
+      "Isian sandwich & kebab rumahan",
+      "Lalapan pendamping ayam bakar"
+    ]
+  },
+  {
+    "id": "pakcoy-organik",
+    "name": "Pakcoy Organik",
+    "category": "Sayuran Daun",
+    "priceInfo": {
+      "amount": 9000,
+      "unit": "250 gr",
+      "type": "estimate",
+      "source": "Estimasi Pasar Lokal (Ilustratif)",
+      "updatedAt": "2026-12-23"
+    },
+    "available": true,
+    "image": "/images/sayur/pakcoy.webp",
+    "shortDesc": "Sawi sendok mungil dengan batang renyah dan rasa manis ringan.",
+    "originNote": "Termasuk keluarga sawi yang mudah diolah cepat dengan metode tumis atau rebus singkat.",
+    "benefitTags": [
+      "tulang",
+      "anemia",
+      "folat",
+      "pencernaan"
+    ],
+    "benefits": [
+      "Kaya vitamin K dan folat untuk kesehatan tulang",
+      "Rendah kalori dan mudah dicerna",
+      "Mengandung zat besi pendukung pembentukan sel darah"
+    ],
+    "storageTip": "Simpan dalam kantong berlubang di chiller tanpa dicuci terlebih dahulu (tahan 4–5 hari).",
+    "cookingIdeas": [
+      "Pakcoy siram bawang putih",
+      "Campuran mie rebus & capcay",
+      "Tumis pakcoy tahu sutra"
+    ]
+  },
+  {
+    "id": "buncis-kenya-organik",
+    "name": "Buncis Organik",
+    "category": "Buah & Umbi",
+    "priceInfo": {
+      "amount": 11000,
+      "unit": "250 gr",
+      "type": "market",
+      "source": "Snapshot Acuan Harga Pasar (Contoh)",
+      "region": "Nasional",
+      "updatedAt": "2026-12-23"
+    },
+    "available": false,
+    "image": "/images/sayur/buncis.webp",
+    "shortDesc": "Buncis muda tanpa serat kasar dengan bunyi renyah khas saat dipatahkan.",
+    "benefitTags": [
+      "serat",
+      "imun",
+      "tulang",
+      "pencernaan"
+    ],
+    "benefits": [
+      "Sumber serat pangan yang baik untuk pencernaan",
+      "Mengandung vitamin C, vitamin K, dan mineral mangan",
+      "Membantu menjaga keseimbangan energi dan gula darah"
+    ],
+    "storageTip": "Simpan kering di dalam wadah tertutup di laci sayur kulkas (tahan 5–6 hari).",
+    "cookingIdeas": [
+      "Tumis buncis daging cincang",
+      "Buncis goreng telur asin",
+      "Campuran sayur lodeh & sop"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import BookmarkDrawer from "../components/BookmarkDrawer.astro";
+import rawVegetables from "../data/vegetables.json";
+import type { Vegetable } from "../types/vegetable";
+import { resolveVegetableImage } from "../utils/images";
+
+interface Props {
+  title?: string;
+  description?: string;
+  showProgress?: boolean;
+}
+
+const {
+  title = "Farmarket — Edukasi Sayuran, Nutrisi & Acuan Harga Pasar",
+  description = "Platform edukasi komoditas sayuran untuk kebutuhan gizi keluarga. Cari manfaat kesehatan, tips penyimpanan agar awet, ide olahan dapur, serta snapshot acuan harga pasar.",
+  showProgress = false,
+} = Astro.props;
+
+const bookmarkIndex = await Promise.all(
+  (rawVegetables as Vegetable[]).map(async (v) => {
+    const thumbImg = await resolveVegetableImage(v.image, "thumb");
+    return {
+      id: v.id,
+      name: v.name,
+      category: v.category,
+      image: thumbImg.src,
+      amount: v.priceInfo.amount,
+      unit: v.priceInfo.unit,
+      type: v.priceInfo.type,
+    };
+  })
+);
+const safeBookmarkJson = JSON.stringify(bookmarkIndex).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    {showProgress && <div id="reading-progress" aria-hidden="true"></div>}
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <BookmarkDrawer />
+
+    <!-- Floating Back to Top -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Kembali ke atas"
+      class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm border border-[var(--color-line)] text-[var(--color-forest)] shadow-md hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] active:scale-95 flex items-center justify-center cursor-pointer"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7" />
+      </svg>
+    </button>
+
+    <!-- Toast Feedback -->
+    <div
+      id="app-toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 left-1/2 z-50 px-4 py-2 rounded-full bg-[var(--color-forest)] text-white text-xs font-medium shadow-lg whitespace-nowrap"
+    ></div>
+
+    <script type="application/json" id="bookmark-veg-index" set:html={safeBookmarkJson} />
+    <script src="../scripts/ui.ts"></script>
+  </body>
+</html>

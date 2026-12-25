@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import rawArticles from "../../data/articles.json";
+import type { Article } from "../../types/article";
+import { formatTanggalIndo, getArticleThumbnail } from "../../utils/format";
+import { resolveVegetableImage } from "../../utils/images";
+
+const articles = rawArticles as Article[];
+const articleCards = await Promise.all(
+  articles.map(async (article) => ({
+    ...article,
+    resolvedImg: await resolveVegetableImage(getArticleThumbnail(article.id), "card"),
+  }))
+);
+const categories = ["Semua", ...Array.from(new Set(articles.map((a) => a.category)))];
+---
+
+<BaseLayout
+  title="Artikel & Panduan — Farmarket"
+  description="Panduan penyimpanan sayuran, tips belanja hemat sesuai acuan harga pasar, dan edukasi gizi untuk kebutuhan rumah tangga."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6 border-b border-[var(--color-line)]">
+    <p class="anim-fade-up text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-2">
+      Edukasi & Panduan
+    </p>
+    <h1 class="anim-fade-up anim-delay-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-forest)] mb-2">
+      Artikel Sayur & Dapur Harian
+    </h1>
+    <p class="anim-fade-up anim-delay-2 text-sm text-[var(--color-muted)] max-w-xl">
+      Bacaan singkat seputar cara menyimpan sayuran agar awet, memahami perbedaan harga pasar dan organik, serta memilih gizi yang sesuai kebutuhan keluarga.
+    </p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-7">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-category={cat}
+            class:list={[
+              "article-cat-btn px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full border whitespace-nowrap active:scale-95 transition-all cursor-pointer",
+              idx === 0
+                ? "bg-[var(--color-forest)] text-white border-[var(--color-forest)]"
+                : "bg-white text-[var(--color-muted)] border-[var(--color-line)] hover:border-[var(--color-forest)] hover:text-[var(--color-forest)]",
+            ]}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="relative w-full sm:w-64">
+        <svg
+          class="w-4 h-4 text-[var(--color-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+        </svg>
+        <input
+          id="article-search"
+          type="search"
+          placeholder="Cari artikel..."
+          class="w-full h-10 pl-9 pr-3 text-xs sm:text-sm bg-white border border-[var(--color-line)] rounded-full focus:outline-none focus:border-[var(--color-terracotta)] transition-colors"
+        />
+      </div>
+    </div>
+
+    <p id="article-count" class="text-xs text-[var(--color-muted)] mb-4">
+      Menampilkan {articles.length} artikel
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {articleCards.map((article, idx) => (
+        <a
+          href={`/artikel/${article.id}`}
+          data-category={article.category}
+          data-search={`${article.title} ${article.category} ${article.excerpt}`.toLowerCase()}
+          style={`--enter-delay: ${idx * 45}ms;`}
+          class="article-card card-enter group bg-white border border-[var(--color-line)] rounded-2xl overflow-hidden flex flex-col hover:border-[var(--color-terracotta)] hover:-translate-y-1 hover:shadow-[0_16px_30px_-20px_rgba(29,68,51,0.22)] transition-all duration-300"
+        >
+          <div class="aspect-[16/10] bg-[#f3eee4] overflow-hidden border-b border-[var(--color-line)]">
+            <img
+              src={article.resolvedImg.src}
+              alt={article.title}
+              width={article.resolvedImg.width}
+              height={article.resolvedImg.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--color-forest-soft)] text-[10px] font-bold uppercase tracking-wider text-[var(--color-forest)]">
+                {article.category}
+              </span>
+              <span class="text-[11px] text-[var(--color-muted)]">{article.readTime}</span>
+            </div>
+
+            <h2 class="text-base font-bold text-[var(--color-ink)] leading-snug mb-2 group-hover:text-[var(--color-terracotta)] transition-colors">
+              {article.title}
+            </h2>
+
+            <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-4">
+              {article.excerpt}
+            </p>
+
+            <div class="mt-auto pt-3 border-t border-[var(--color-line)]/70 flex items-center justify-between text-xs">
+              <span class="text-[var(--color-muted)]">{formatTanggalIndo(article.publishedAt)}</span>
+              <span class="font-semibold text-[var(--color-forest)] group-hover:text-[var(--color-terracotta)] inline-flex items-center gap-1">
+                Baca
+                <span class="transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div id="article-empty" class="hidden py-12 text-center border border-dashed border-[var(--color-line)] rounded-2xl bg-white/70">
+      <p class="text-sm font-semibold text-[var(--color-ink)] mb-1">Artikel tidak ditemukan</p>
+      <p class="text-xs text-[var(--color-muted)] mb-3">Coba kata kunci atau kategori lain.</p>
+      <button
+        id="article-reset"
+        type="button"
+        class="px-5 py-1.5 text-xs font-semibold bg-white border border-[var(--color-line)] rounded-full hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] cursor-pointer transition-colors"
+      >
+        Reset filter
+      </button>
+    </div>
+  </section>
+
+  <script src="../../scripts/articles.ts"></script>
+</BaseLayout>

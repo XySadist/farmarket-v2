@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cara-simpan-sayur-daun-agar-awet",
+    "title": "Cara Menyimpan Sayur Daun agar Tidak Cepat Layu di Kulkas",
+    "category": "Penyimpanan",
+    "excerpt": "Trik sederhana memakai tisu dapur dan wadah tertutup supaya bayam, kangkung, dan pakcoy tetap segar hingga 4–5 hari.",
+    "readTime": "3 menit baca",
+    "publishedAt": "2026-12-23",
+    "relatedVegetableIds": [
+      "bayam-hijau-organik",
+      "kangkung-organik",
+      "pakcoy-organik"
+    ],
+    "sections": [
+      {
+        "heading": "Jangan Dicuci Sebelum Disimpan",
+        "body": "Kelembapan berlebih adalah penyebab utama daun cepat berlendir dan membusuk. Cukup bersihkan kotoran tanah yang menempel, lalu cuci sayur sesaat sebelum dimasak."
+      },
+      {
+        "heading": "Gunakan Tisu Dapur sebagai Penyerap Lembap",
+        "body": "Lapisi bagian bawah dan atas wadah dengan tisu kering agar embun di dalam kulkas tidak langsung membasahi daun.",
+        "bullets": [
+          "Ganti tisu jika sudah terasa lembap di hari ke-2",
+          "Jangan menumpuk sayur terlalu padat agar sirkulasi udara tetap ada",
+          "Pisahkan sayur daun dari buah seperti tomat dan pisang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beda-harga-pasar-dan-organik",
+    "title": "Kenapa Harga Sayur Organik Berbeda dari Harga Pasar Biasa?",
+    "category": "Tips Belanja",
+    "excerpt": "Panduan membaca acuan harga pasar konvensional vs sayur organik agar belanja mingguan lebih terukur.",
+    "readTime": "3 menit baca",
+    "publishedAt": "2026-12-23",
+    "relatedVegetableIds": [
+      "brokoli-organik",
+      "wortel-brastagi-organik",
+      "bawang-merah-organik"
+    ],
+    "sections": [
+      {
+        "heading": "Faktor Biaya Panen dan Perawatan",
+        "body": "Data harga pasar pemerintah umumnya mencatat harga rata-rata sayuran konvensional. Sayuran organik biasanya lebih mahal karena masa tanam lebih lama, perawatan hama tanpa pestisida sintetis, dan volume panen yang lebih terbatas."
+      },
+      {
+        "heading": "Cara Bijak Memilih di Pasar",
+        "body": "Tidak semua belanjaan harus berlabel organik. Kamu bisa memprioritaskan sayuran yang sering dimakan mentah atau berkulit tipis (seperti selada, tomat, dan bayam), sementara umbi berkulit tebal bisa menyesuaikan anggaran."
+      }
+    ]
+  },
+  {
+    "id": "panduan-memilih-sayur-berdasarkan-manfaat",
+    "title": "Panduan Cepat Memilih Sayur Harian Berdasarkan Kebutuhan Gizi",
+    "category": "Nutrisi",
+    "excerpt": "Ringkasan kombinasi sayuran rumahan untuk membantu mencukupi zat besi, serat, dan vitamin harian.",
+    "readTime": "4 menit baca",
+    "publishedAt": "2026-12-23",
+    "relatedVegetableIds": [
+      "bayam-hijau-organik",
+      "brokoli-organik",
+      "wortel-brastagi-organik",
+      "tomat-merah-organik"
+    ],
+    "sections": [
+      {
+        "heading": "Kelompok Sayuran untuk Kebutuhan Umum",
+        "body": "Mengombinasikan warna sayur berbeda dalam seminggu jauh lebih mudah daripada menghafal angka gizi satu per satu.",
+        "bullets": [
+          "Tinggi zat besi & folat: bayam hijau, kangkung, pakcoy",
+          "Dukungan imun & tulang: brokoli, tomat merah, buncis",
+          "Kesehatan mata & beta-karoten: wortel dan sayuran hijau tua"
+        ]
+      },
+      {
+        "heading": "Cara Mengolah agar Nutrisi Tetap Terjaga",
+        "body": "Hindari merebus sayur daun terlalu lama. Gunakan teknik tumis cepat atau kukus singkat supaya tekstur tetap renyah dan vitamin yang sensitif panas tidak banyak hilang."
+      }
+    ]
+  }
+]

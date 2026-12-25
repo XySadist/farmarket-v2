@@ -1,0 +1,267 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import rawVegetables from "../../data/vegetables.json";
+import rawArticles from "../../data/articles.json";
+import type { Vegetable } from "../../types/vegetable";
+import type { Article } from "../../types/article";
+import { formatRupiah, formatTanggalIndo, getPriceTypeLabel } from "../../utils/format";
+import { resolveVegetableImage } from "../../utils/images";
+
+export function getStaticPaths() {
+  const vegetables = rawVegetables as Vegetable[];
+  const articles = rawArticles as Article[];
+
+  return vegetables.map((item) => {
+    const related = vegetables
+      .filter((v) => v.category === item.category && v.id !== item.id)
+      .slice(0, 4);
+
+    const relatedArticles = articles.filter((a) =>
+      a.relatedVegetableIds?.includes(item.id)
+    );
+
+    return {
+      params: { slug: item.id },
+      props: { item, related, relatedArticles },
+    };
+  });
+}
+
+interface Props {
+  item: Vegetable;
+  related: Vegetable[];
+  relatedArticles: Article[];
+}
+
+const { item, related, relatedArticles } = Astro.props;
+const isMarket = item.priceInfo.type === "market";
+const mainImg = await resolveVegetableImage(item.image, "detail");
+const relatedCards = await Promise.all(
+  related.map(async (rel) => ({
+    ...rel,
+    resolvedImg: await resolveVegetableImage(rel.image, "card"),
+  }))
+);
+---
+
+<BaseLayout
+  title={`${item.name} — Farmarket`}
+  description={`${item.shortDesc} Acuan harga ${formatRupiah(item.priceInfo.amount)} / ${item.priceInfo.unit}. Lengkap manfaat gizi, tips penyimpanan, dan ide masakan.`}
+  showProgress={true}
+>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <nav aria-label="Breadcrumb" class="anim-fade-up mb-6 flex items-center gap-2 text-xs text-[var(--color-muted)]">
+      <a href="/#katalog" class="hover:text-[var(--color-forest)] transition-colors">Katalog</a>
+      <span>/</span>
+      <span class="text-[var(--color-terracotta)] font-medium">{item.category}</span>
+      <span>/</span>
+      <span class="text-[var(--color-ink)] font-semibold truncate">{item.name}</span>
+    </nav>
+
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div class="anim-fade-up anim-delay-1 relative aspect-[4/3] bg-[#f3eee4] rounded-3xl overflow-hidden border border-[var(--color-line)] shadow-sm">
+        <img
+          src={mainImg.src}
+          alt={item.name}
+          width={mainImg.width}
+          height={mainImg.height}
+          fetchpriority="high"
+          decoding="sync"
+          data-img-fallback
+          class="w-full h-full object-cover"
+        />
+        <div class="hidden w-full h-full items-center justify-center px-4 text-center text-sm font-medium text-[var(--color-muted)] bg-[#f3eee4]">
+          {item.name}
+        </div>
+        {!item.available && (
+          <span class="absolute top-3.5 left-3.5 px-3 py-1 text-xs font-semibold bg-[#1f2421]/85 text-white rounded-full">
+            Musim Habis
+          </span>
+        )}
+      </div>
+
+      <div class="anim-fade-up anim-delay-2 flex flex-col">
+        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)]">
+            {item.category}
+          </span>
+          <span class="text-[#d6ccba]">•</span>
+          <span class:list={["text-xs font-semibold", item.available ? "text-[var(--color-forest)]" : "text-[var(--color-muted)]"]}>
+            {item.available ? "Tersedia" : "Musim Habis"}
+          </span>
+          <span class="text-[#d6ccba]">•</span>
+          <span
+            class:list={[
+              "px-2.5 py-0.5 text-[10px] font-semibold rounded-full border",
+              isMarket
+                ? "bg-[var(--color-market-light)] text-[var(--color-market)] border-[var(--color-market)]/20"
+                : "bg-[var(--color-forest-soft)] text-[var(--color-forest)] border-[var(--color-forest)]/20",
+            ]}
+          >
+            {getPriceTypeLabel(item.priceInfo.type)}
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-ink)] mb-3">
+          {item.name}
+        </h1>
+
+        <div class="mb-5 pb-5 border-b border-[var(--color-line)]">
+          <p class="text-2xl font-bold text-[var(--color-forest)]">
+            {formatRupiah(item.priceInfo.amount)}
+            <span class="text-sm font-normal text-[var(--color-muted)]"> / {item.priceInfo.unit}</span>
+          </p>
+          <p class="text-xs text-[var(--color-muted)] mt-1">
+            {item.priceInfo.source}
+            {item.priceInfo.region ? ` · ${item.priceInfo.region}` : ""}
+            {` · Update ${formatTanggalIndo(item.priceInfo.updatedAt)}`}
+          </p>
+        </div>
+
+        <p class="text-sm sm:text-base text-[var(--color-muted)] leading-relaxed mb-4">
+          {item.shortDesc}
+        </p>
+
+        {item.originNote && (
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-5 bg-white border border-[var(--color-line)] rounded-2xl p-4">
+            <strong class="block text-[11px] uppercase tracking-wider text-[var(--color-forest)] mb-1">
+              Asal & Konteks
+            </strong>
+            {item.originNote}
+          </p>
+        )}
+
+        <div class="flex flex-wrap gap-1.5 mb-6">
+          {item.benefitTags.map((tag) => (
+            <a
+              href={`/?q=${encodeURIComponent(tag)}#katalog`}
+              class="px-3 py-1 text-xs font-medium rounded-full bg-white border border-[var(--color-line)] text-[var(--color-muted)] hover:bg-[var(--color-terracotta-soft)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta-hover)] transition-colors capitalize"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+
+        <div class="bg-[var(--color-ochre-soft)]/70 border border-[#e6d4aa] rounded-2xl p-4 mb-6">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-ochre)] mb-1">
+            Tips Penyimpanan
+          </h2>
+          <p class="text-sm text-[var(--color-ink)] leading-relaxed">
+            {item.storageTip}
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6 pt-5 border-t border-[var(--color-line)]">
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-forest)] mb-2.5">
+              Manfaat Utama
+            </h2>
+            <ul class="space-y-2 text-sm text-[var(--color-muted)] list-disc list-inside">
+              {item.benefits.map((benefit) => <li>{benefit}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-forest)] mb-2.5">
+              Ide Masakan
+            </h2>
+            <ul class="space-y-2 text-sm text-[var(--color-muted)] list-disc list-inside">
+              {item.cookingIdeas.map((idea) => <li>{idea}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/#katalog"
+            class="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--color-ink)] bg-white border border-[var(--color-line)] rounded-full hover:border-[var(--color-forest)] hover:text-[var(--color-forest)] active:scale-95 transition-all"
+          >
+            <span class="transition-transform group-hover:-translate-x-0.5">←</span>
+            Kembali ke Katalog
+          </a>
+          <button
+            type="button"
+            data-bookmark-id={item.id}
+            aria-pressed="false"
+            class="bookmark-btn inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--color-terracotta)] bg-white border border-[var(--color-terracotta)]/40 rounded-full hover:border-[var(--color-terracotta)] active:scale-95 transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5Z" />
+            </svg>
+            <span data-bookmark-label>Simpan</span>
+          </button>
+          <button
+            type="button"
+            data-copy-url={`/sayur/${item.id}`}
+            class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--color-forest)] bg-[var(--color-forest-soft)] border border-[var(--color-forest)]/20 rounded-full hover:border-[var(--color-forest)] active:scale-95 transition-all cursor-pointer"
+          >
+            Salin tautan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    {relatedArticles.length > 0 && (
+      <section class="reveal mt-12 pt-8 border-t border-[var(--color-line)]">
+        <h2 class="text-lg font-bold text-[var(--color-ink)] mb-4">
+          Artikel Terkait {item.name}
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          {relatedArticles.map((art) => (
+            <a
+              href={`/artikel/${art.id}`}
+              class="group bg-white border border-[var(--color-line)] rounded-2xl p-5 hover:border-[var(--color-terracotta)] hover:-translate-y-0.5 transition-all"
+            >
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-1">
+                {art.category} · {art.readTime}
+              </p>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--color-forest)] transition-colors">
+                {art.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="reveal mt-12 pt-8 border-t border-[var(--color-line)]">
+        <h2 class="text-lg font-bold text-[var(--color-ink)] mb-5">
+          Sayuran Lainnya di Kategori {item.category}
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+          {relatedCards.map((rel) => (
+            <a
+              href={`/sayur/${rel.id}`}
+              class="veg-card group bg-white border border-[var(--color-line)] rounded-2xl overflow-hidden flex flex-col hover:border-[var(--color-terracotta)]"
+            >
+              <div class="aspect-[4/3] bg-[#f3eee4] overflow-hidden border-b border-[var(--color-line)]">
+                <img
+                  src={rel.resolvedImg.src}
+                  alt={rel.name}
+                  width={rel.resolvedImg.width}
+                  height={rel.resolvedImg.height}
+                  loading="lazy"
+                  decoding="async"
+                  data-img-fallback
+                  class="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500 ease-out"
+                />
+                <div class="hidden w-full h-full items-center justify-center px-3 text-center text-xs font-medium text-[var(--color-muted)] bg-[#f3eee4]">
+                  {rel.name}
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 flex flex-col flex-1">
+                <h3 class="text-sm font-bold text-[var(--color-ink)] leading-snug mb-1.5 group-hover:text-[var(--color-forest)] transition-colors">
+                  {rel.name}
+                </h3>
+                <p class="mt-auto text-sm font-bold text-[var(--color-forest)]">
+                  {formatRupiah(rel.priceInfo.amount)}
+                  <span class="text-[11px] font-normal text-[var(--color-muted)]"> / {rel.priceInfo.unit}</span>
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,141 @@
+---
+const pathname = Astro.url.pathname;
+const isArtikel = pathname.startsWith("/artikel");
+const isHome = pathname === "/";
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-30 bg-[#f8f4ec]/94 backdrop-blur-md border-b border-[var(--color-line)]"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="group flex items-center gap-2 font-bold text-lg tracking-tight text-[var(--color-forest)] shrink-0"
+    >
+      <span class="w-8 h-8 rounded-xl bg-[var(--color-forest)] flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105">
+        <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 20V10" stroke="#F8F4EC" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 12C7.8 12 5 9.2 5 5.4C8.9 5.4 11.7 7.9 12 12Z" fill="#E3EDE4" />
+          <path d="M12 14.5C15.9 14.5 19 11.9 19 8C15.2 8 12.3 10.4 12 14.5Z" fill="#E07D4C" />
+        </svg>
+      </span>
+      <span>Farmarket</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a
+        href="/"
+        class:list={[
+          "transition-colors relative py-1",
+          isHome
+            ? "text-[var(--color-forest)] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--color-terracotta)]"
+            : "text-[var(--color-muted)] hover:text-[var(--color-forest)]",
+        ]}
+      >
+        Beranda
+      </a>
+      <a
+        href="/#katalog"
+        class="text-[var(--color-muted)] hover:text-[var(--color-forest)] transition-colors"
+      >
+        Katalog Edukasi
+      </a>
+      <a
+        href="/artikel"
+        class:list={[
+          "transition-colors relative py-1",
+          isArtikel
+            ? "text-[var(--color-forest)] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[var(--color-terracotta)]"
+            : "text-[var(--color-muted)] hover:text-[var(--color-forest)]",
+        ]}
+      >
+        Artikel & Panduan
+      </a>
+      <a
+        href="/#tentang"
+        class="text-[var(--color-muted)] hover:text-[var(--color-forest)] transition-colors"
+      >
+        Tentang Kami
+      </a>
+    </nav>
+
+    <!-- Utility Controls -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="nav-search-btn"
+        type="button"
+        aria-label="Cari sayuran"
+        title="Cari sayuran (/)"
+        class="w-9 h-9 rounded-full bg-white border border-[var(--color-line)] text-[var(--color-ink)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] transition-colors flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+        </svg>
+      </button>
+
+      <button
+        id="nav-bookmark-btn"
+        type="button"
+        aria-label="Buka daftar simpanan sayur"
+        title="Daftar simpanan sayur"
+        class="relative h-9 px-3 rounded-full bg-white border border-[var(--color-line)] text-[var(--color-ink)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5Z" />
+        </svg>
+        <span
+          id="nav-bookmark-count"
+          class="text-xs font-bold tabular-nums text-[var(--color-terracotta)]"
+        >
+          0
+        </span>
+      </button>
+
+      <a
+        href="/#tentang"
+        class="hidden lg:inline-flex items-center h-9 px-3.5 rounded-full bg-white border border-[var(--color-line)] text-[11px] font-semibold text-[var(--color-forest)] hover:border-[var(--color-forest)] transition-colors whitespace-nowrap"
+      >
+        SIB Capstone C624-PS147
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        class="md:hidden w-9 h-9 rounded-full bg-white border border-[var(--color-line)] text-[var(--color-ink)] hover:border-[var(--color-forest)] flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div
+    id="mobile-nav-panel"
+    class="hidden md:hidden border-t border-[var(--color-line)] bg-[#f8f4ec] px-4 py-3 space-y-1"
+  >
+    <a href="/" class="block px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-white">
+      Beranda
+    </a>
+    <a href="/#katalog" class="block px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-white">
+      Katalog Edukasi
+    </a>
+    <a href="/artikel" class="block px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-white">
+      Artikel & Panduan
+    </a>
+    <a href="/#rekomendasi-gizi" class="block px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-white">
+      Rekomendasi Gizi
+    </a>
+    <a href="/#tentang" class="block px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-white">
+      Tentang Kami · C624-PS147
+    </a>
+  </div>
+</header>

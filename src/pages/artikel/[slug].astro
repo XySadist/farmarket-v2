@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import rawArticles from "../../data/articles.json";
+import rawVegetables from "../../data/vegetables.json";
+import type { Article } from "../../types/article";
+import type { Vegetable } from "../../types/vegetable";
+import { formatTanggalIndo, getArticleThumbnail } from "../../utils/format";
+import { resolveVegetableImage } from "../../utils/images";
+
+export function getStaticPaths() {
+  const articles = rawArticles as Article[];
+  const vegetables = rawVegetables as Vegetable[];
+
+  return articles.map((article) => {
+    const relatedVeggies = vegetables.filter((v) =>
+      article.relatedVegetableIds?.includes(v.id)
+    );
+    return {
+      params: { slug: article.id },
+      props: { article, relatedVeggies },
+    };
+  });
+}
+
+interface Props {
+  article: Article;
+  relatedVeggies: Vegetable[];
+}
+
+const { article, relatedVeggies } = Astro.props;
+const articleHeroImg = await resolveVegetableImage(getArticleThumbnail(article.id), "detail");
+---
+
+<BaseLayout
+  title={`${article.title} — Farmarket`}
+  description={article.excerpt}
+  showProgress={true}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <nav aria-label="Breadcrumb" class="anim-fade-up mb-6 flex items-center gap-2 text-xs text-[var(--color-muted)]">
+      <a href="/artikel" class="hover:text-[var(--color-forest)] transition-colors">Artikel</a>
+      <span>/</span>
+      <span class="text-[var(--color-terracotta)] font-medium">{article.category}</span>
+    </nav>
+
+    <header class="anim-fade-up anim-delay-1 mb-7">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2.5">
+        {article.category} · {article.readTime} · {formatTanggalIndo(article.publishedAt)}
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-forest)] leading-tight mb-3">
+        {article.title}
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--color-muted)] leading-relaxed mb-6">
+        {article.excerpt}
+      </p>
+      <div class="aspect-[16/9] rounded-3xl overflow-hidden border border-[var(--color-line)] bg-[#f3eee4]">
+        <img
+          src={articleHeroImg.src}
+          alt={article.title}
+          width={articleHeroImg.width}
+          height={articleHeroImg.height}
+          fetchpriority="high"
+          decoding="sync"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </header>
+
+    <div class="anim-fade-up anim-delay-2 bg-white border border-[var(--color-line)] rounded-3xl p-6 sm:p-8 space-y-7">
+      {article.sections.map((section) => (
+        <section>
+          <h2 class="text-lg font-bold text-[var(--color-forest)] mb-2">
+            {section.heading}
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--color-muted)] leading-relaxed">
+            {section.body}
+          </p>
+          {section.bullets && section.bullets.length > 0 && (
+            <ul class="mt-3 space-y-1.5 text-sm sm:text-base text-[var(--color-ink)] list-disc list-inside">
+              {section.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+
+    {relatedVeggies.length > 0 && (
+      <aside class="reveal mt-10 pt-6 border-t border-[var(--color-line)]">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)] mb-3">
+          Sayuran yang Dibahas
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {relatedVeggies.map((veg) => (
+            <a
+              href={`/sayur/${veg.id}`}
+              class="group px-4 py-1.5 text-xs sm:text-sm font-semibold bg-white border border-[var(--color-line)] rounded-full text-[var(--color-ink)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] transition-all inline-flex items-center gap-1"
+            >
+              {veg.name}
+              <span class="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          ))}
+        </div>
+      </aside>
+    )}
+
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <a
+        href="/artikel"
+        class="group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-white border border-[var(--color-line)] rounded-full text-[var(--color-ink)] hover:border-[var(--color-forest)] hover:text-[var(--color-forest)] active:scale-95 transition-all"
+      >
+        <span class="transition-transform group-hover:-translate-x-0.5">←</span>
+        Kembali ke Semua Artikel
+      </a>
+      <button
+        type="button"
+        data-copy-url={`/artikel/${article.id}`}
+        class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[var(--color-forest-soft)] border border-[var(--color-forest)]/20 text-[var(--color-forest)] rounded-full hover:border-[var(--color-forest)] active:scale-95 transition-all cursor-pointer"
+      >
+        Salin tautan
+      </button>
+    </div>
+  </article>
+</BaseLayout>

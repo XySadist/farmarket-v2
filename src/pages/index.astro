@@ -1,0 +1,664 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VegetableCard from "../components/VegetableCard.astro";
+import VegetableModal from "../components/VegetableModal.astro";
+import rawVegetables from "../data/vegetables.json";
+import rawArticles from "../data/articles.json";
+import type { Vegetable } from "../types/vegetable";
+import type { Article, ArticleSummary } from "../types/article";
+import {
+  BENEFIT_QUICK_TAGS,
+  CATEGORIES,
+  CATEGORY_SHOWCASE,
+  GOAL_CHIPS,
+  formatTanggalIndo,
+  getArticleThumbnail,
+} from "../utils/format";
+import { resolveVegetableImage } from "../utils/images";
+
+const vegetables = rawVegetables as Vegetable[];
+const articles = rawArticles as Article[];
+
+const heroImg = await resolveVegetableImage("/images/sayur/paket-salad.webp", "hero");
+const categoryTiles = await Promise.all(
+  CATEGORY_SHOWCASE.map(async (tile) => ({
+    ...tile,
+    resolvedImg: await resolveVegetableImage(tile.image, "thumb"),
+  }))
+);
+const articleCards = await Promise.all(
+  articles.map(async (article) => ({
+    ...article,
+    resolvedImg: await resolveVegetableImage(getArticleThumbnail(article.id), "card"),
+  }))
+);
+const vegetablesForClient: Vegetable[] = await Promise.all(
+  vegetables.map(async (v) => {
+    const [cardImg, thumbImg] = await Promise.all([
+      resolveVegetableImage(v.image, "card"),
+      resolveVegetableImage(v.image, "thumb"),
+    ]);
+    return {
+      ...v,
+      image: cardImg.src,
+      thumb: thumbImg.src,
+    };
+  })
+);
+const articleSummaries: ArticleSummary[] = articles.map((a) => ({
+  id: a.id,
+  title: a.title,
+  category: a.category,
+  excerpt: a.excerpt,
+  readTime: a.readTime,
+}));
+
+const latestUpdated = vegetables
+  .map((v) => v.priceInfo.updatedAt)
+  .sort()
+  .at(-1);
+
+const marketCount = vegetables.filter((v) => v.priceInfo.type === "market").length;
+const estimateCount = vegetables.filter((v) => v.priceInfo.type === "estimate").length;
+
+const categoryCounts = new Map<string, number>();
+categoryCounts.set("Semua", vegetables.length);
+vegetables.forEach((v) => {
+  categoryCounts.set(v.category, (categoryCounts.get(v.category) ?? 0) + 1);
+});
+
+const safeVegJson = JSON.stringify(vegetablesForClient).replace(/</g, "\\u003c");
+const safeArtJson = JSON.stringify(articleSummaries).replace(/</g, "\\u003c");
+---
+
+<BaseLayout>
+  <!-- 1. Hero Section — Botanical Pine & Terracotta Accent -->
+  <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-6">
+    <div class="hero-surface relative rounded-[28px] overflow-hidden px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-14 text-white shadow-[0_24px_50px_-28px_rgba(29,68,51,0.55)]">
+      <div class="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-10 items-center">
+        <!-- Hero Left Copy -->
+        <div>
+          <p class="anim-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-widest text-[#F5E8C9] mb-5">
+            <span class="live-dot" aria-hidden="true"></span>
+            Platform Edukasi Nutrisi & Acuan Harga · C624-PS147
+          </p>
+
+          <h1 class="hero-lcp text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight leading-[1.12] text-white mb-4">
+            Edukasi Sayuran Harian: Pelajari Nutrisi, Cara Simpan & Acuan Harga
+          </h1>
+
+          <p class="anim-fade-up anim-delay-2 text-sm sm:text-base text-[#DCE8DF] leading-relaxed max-w-xl mb-7">
+            Platform edukasi komoditas sayuran untuk kebutuhan gizi keluarga. Temukan manfaat kesehatan,
+            tips penyimpanan agar awet, ide olahan dapur, serta snapshot acuan harga pasar dan estimasi lokal.
+          </p>
+
+          <div class="anim-fade-up anim-delay-2 flex flex-wrap items-center gap-3 mb-7">
+            <a
+              href="#katalog"
+              class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-hover)] text-white text-sm font-semibold shadow-[0_12px_24px_-12px_rgba(201,94,44,0.75)] active:scale-95 transition-all"
+            >
+              Mulai Pelajari Sayur
+              <span class="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+            <a
+              href="/artikel"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#F8F4EC] hover:bg-white text-[var(--color-forest)] text-sm font-semibold active:scale-95 transition-all"
+            >
+              Baca Panduan Gizi
+            </a>
+          </div>
+
+          <!-- Clean Metadata Line (tanpa box ikon angka) -->
+          <div class="anim-fade-up anim-delay-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#C6DBC9]">
+            <span>{vegetables.length} komoditas terkurasi</span>
+            <span class="text-white/30">•</span>
+            <span>{marketCount} acuan pasar & {estimateCount} estimasi lokal</span>
+            {latestUpdated && (
+              <>
+                <span class="text-white/30">•</span>
+                <span>Snapshot {formatTanggalIndo(latestUpdated)}</span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Collage (menggunakan aset lokal WebP teroptimasi) -->
+        <div class="hero-lcp relative flex items-center justify-center lg:justify-end">
+          <div class="relative w-full max-w-[360px] aspect-square">
+            <!-- Soft ring aura -->
+            <div class="absolute inset-3 rounded-full border border-white/15 bg-white/5" aria-hidden="true"></div>
+
+            <!-- Main circular produce showcase -->
+            <div class="relative w-full h-full p-5 sm:p-6">
+              <div class="w-full h-full rounded-full overflow-hidden border-4 border-[#F8F4EC]/90 shadow-2xl bg-[#efeae0]">
+                <img
+                  src={heroImg.src}
+                  alt="Kombinasi sayuran segar organik Farmarket"
+                  width={heroImg.width}
+                  height={heroImg.height}
+                  fetchpriority="high"
+                  decoding="sync"
+                  class="w-full h-full object-cover scale-105"
+                />
+              </div>
+            </div>
+
+            <!-- Floating Accent Pills -->
+            <span class="hero-float-1 absolute top-6 -left-2 sm:-left-4 px-3.5 py-2 rounded-full bg-[#F8F4EC] text-[var(--color-forest)] text-xs font-bold shadow-lg flex items-center gap-1.5 border border-[#E4DCCD]">
+              <span class="w-2 h-2 rounded-full bg-[var(--color-terracotta)]"></span>
+              Edukasi Gizi
+            </span>
+
+            <span class="hero-float-2 absolute top-1/2 -right-2 sm:-right-4 -translate-y-1/2 px-3.5 py-2 rounded-full bg-[#F5E8C9] text-[#6B470D] text-xs font-bold shadow-lg flex items-center gap-1.5 border border-[#E6D4AA]">
+              <span class="w-2 h-2 rounded-full bg-[#8C5F18]"></span>
+              Snapshot Harga
+            </span>
+
+            <span class="hero-float-1 absolute bottom-6 left-2 sm:left-4 px-3.5 py-2 rounded-full bg-[#E3EDE4] text-[var(--color-forest)] text-xs font-bold shadow-lg flex items-center gap-1.5 border border-[#C9DEC9]">
+              <span class="w-2 h-2 rounded-full bg-[var(--color-forest)]"></span>
+              Tips Simpan
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Pilih Kategori Sayuran — Earthy Pastel Cards -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+    <div class="reveal flex items-end justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+          Pilih Kategori Sayuran
+        </h2>
+        <p class="text-xs sm:text-sm text-[var(--color-muted)] mt-1">
+          Mulai eksplorasi manfaat gizi dan acuan harga berdasarkan kelompok komoditas.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      {categoryTiles.map((tile, idx) => (
+        <button
+          type="button"
+          data-category={tile.category}
+          style={`--reveal-delay: ${idx * 55}ms;`}
+          class:list={[
+            "cat-tile reveal group rounded-2xl border p-3.5 sm:p-4 text-left flex flex-col items-center cursor-pointer",
+            tile.bgClass,
+            tile.borderClass,
+          ]}
+        >
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-white/90 shadow-xs mb-3 bg-white/60 shrink-0">
+            <img
+              src={tile.resolvedImg.src}
+              alt={tile.label}
+              width={tile.resolvedImg.width}
+              height={tile.resolvedImg.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          </div>
+          <p class:list={["text-xs sm:text-sm font-bold text-center leading-snug", tile.accentClass]}>
+            {tile.label}
+          </p>
+          <p class="text-[10px] sm:text-[11px] text-[var(--color-muted)] text-center mt-0.5">
+            {tile.subtitle}
+          </p>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Katalog & Pencarian Pintar -->
+  <section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-10 scroll-mt-20">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-1">
+          Katalog Interaktif
+        </p>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+          Komoditas & Edukasi Gizi Hari Ini
+        </h2>
+      </div>
+      <p class="text-xs text-[var(--color-muted)]">
+        <span class="inline-block w-2 h-2 rounded-full bg-[var(--color-market)] mr-1 align-middle"></span>Acuan pasar
+        <span class="mx-2 text-[#d6ccba]">|</span>
+        <span class="inline-block w-2 h-2 rounded-full bg-[var(--color-forest)] mr-1 align-middle"></span>Estimasi lokal
+      </p>
+    </div>
+
+    <!-- Category Pills with Counter -->
+    <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 mb-4" id="category-tabs">
+      {CATEGORIES.map((cat, idx) => (
+        <button
+          type="button"
+          data-category={cat}
+          class:list={[
+            "category-btn inline-flex items-center gap-1.5 px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-full border whitespace-nowrap active:scale-95 transition-all cursor-pointer",
+            idx === 0
+              ? "bg-[var(--color-forest)] text-white border-[var(--color-forest)]"
+              : "bg-white text-[var(--color-muted)] border-[var(--color-line)] hover:border-[var(--color-forest)] hover:text-[var(--color-forest)]",
+          ]}
+        >
+          <span>{cat}</span>
+          <span
+            class:list={[
+              "cat-count px-1.5 py-0.5 rounded-full text-[10px] font-bold transition-colors",
+              idx === 0
+                ? "bg-white/20 text-white"
+                : "bg-[var(--color-bg)] text-[var(--color-muted)]",
+            ]}
+          >
+            {categoryCounts.get(cat) ?? 0}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Search Combobox + Filter Controls -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3">
+      <div id="search-combobox" class="relative flex-1 max-w-xl z-20">
+        <svg
+          class="w-4 h-4 text-[var(--color-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="search-suggestions"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Cari sayur, manfaat (anemia, tulang), atau olahan (sup)..."
+          class="w-full h-11 pl-10 pr-16 text-sm bg-white border border-[var(--color-line)] rounded-full shadow-[0_4px_14px_-8px_rgba(29,68,51,0.16)] focus:outline-none focus:border-[var(--color-terracotta)] focus:ring-2 focus:ring-[var(--color-terracotta)]/15 transition-all"
+        />
+
+        <kbd
+          id="search-shortcut-hint"
+          aria-hidden="true"
+          class="hidden sm:inline-flex items-center justify-center absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 h-5 text-[10px] font-semibold text-[var(--color-muted)] bg-[var(--color-bg)] border border-[var(--color-line)] rounded pointer-events-none"
+        >
+          /
+        </kbd>
+
+        <button
+          id="search-clear"
+          type="button"
+          aria-label="Hapus pencarian"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-bg)] flex items-center justify-center text-xs cursor-pointer transition-colors"
+        >
+          ✕
+        </button>
+
+        <div
+          id="search-suggestions"
+          role="listbox"
+          aria-label="Saran pencarian"
+          class="suggestions-panel absolute left-0 right-0 top-[calc(100%+8px)] bg-white border border-[var(--color-line)] rounded-2xl shadow-[0_20px_44px_-16px_rgba(29,68,51,0.22)] max-h-[min(70vh,430px)] overflow-y-auto"
+        ></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <label for="price-filter" class="text-xs font-medium text-[var(--color-muted)] shrink-0">Sumber</label>
+          <select
+            id="price-filter"
+            class="h-10 px-3 text-xs sm:text-sm bg-white border border-[var(--color-line)] rounded-full focus:outline-none focus:border-[var(--color-forest)] transition-colors cursor-pointer"
+          >
+            <option value="all">Semua Harga</option>
+            <option value="market">Acuan Pasar</option>
+            <option value="estimate">Estimasi Lokal</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="sort-select" class="text-xs font-medium text-[var(--color-muted)] shrink-0">Urutkan</label>
+          <select
+            id="sort-select"
+            class="h-10 px-3 text-xs sm:text-sm bg-white border border-[var(--color-line)] rounded-full focus:outline-none focus:border-[var(--color-forest)] transition-colors cursor-pointer"
+          >
+            <option value="default">Default</option>
+            <option value="price-asc">Harga Termurah</option>
+            <option value="price-desc">Harga Termahal</option>
+            <option value="name-asc">Nama A–Z</option>
+          </select>
+        </div>
+
+        <label class="inline-flex items-center gap-2 h-10 px-3.5 bg-white border border-[var(--color-line)] rounded-full text-xs font-medium text-[var(--color-muted)] hover:border-[var(--color-forest)] cursor-pointer select-none transition-colors">
+          <input
+            id="only-available"
+            type="checkbox"
+            class="accent-[var(--color-forest)] w-3.5 h-3.5 cursor-pointer"
+          />
+          Hanya tersedia
+        </label>
+      </div>
+    </div>
+
+    <!-- Quick Filter Manfaat -->
+    <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 mb-4">
+      <span class="text-[11px] font-medium text-[var(--color-muted)] whitespace-nowrap">Cari cepat manfaat:</span>
+      {BENEFIT_QUICK_TAGS.map((item) => (
+        <button
+          type="button"
+          data-query={item.query}
+          class="benefit-chip px-3 py-1 text-xs font-medium rounded-full border border-[var(--color-line)] bg-white text-[var(--color-muted)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] active:scale-95 whitespace-nowrap transition-all cursor-pointer"
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <p id="result-count" class="text-xs text-[var(--color-muted)]">
+        Menampilkan {vegetables.length} dari {vegetables.length} sayuran
+      </p>
+      <button
+        id="active-reset-btn"
+        type="button"
+        class="hidden text-xs font-semibold text-[var(--color-terracotta)] hover:underline cursor-pointer"
+      >
+        Reset filter
+      </button>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      {vegetables.map((item, idx) => <VegetableCard item={item} index={idx} />)}
+    </div>
+
+    <div id="empty-state" class="hidden py-14 text-center border border-dashed border-[var(--color-line)] rounded-2xl bg-white/70">
+      <p class="text-sm font-semibold text-[var(--color-ink)] mb-1">Sayuran tidak ditemukan</p>
+      <p class="text-xs text-[var(--color-muted)] mb-4">Coba ubah kata kunci manfaat, kategori, atau sumber harga.</p>
+      <button
+        id="reset-filters"
+        type="button"
+        class="px-5 py-2 text-xs font-semibold bg-white border border-[var(--color-line)] rounded-full text-[var(--color-ink)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-terracotta)] active:scale-95 cursor-pointer transition-all"
+      >
+        Reset filter
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Split Info Banner (Transparansi Data & Akses Rekomendasi) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+    <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
+      <div class="reveal rounded-3xl bg-[#ECE7DD] border border-[#DFD8CA] p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/80 text-[10px] font-bold uppercase tracking-wider text-[var(--color-terracotta)] mb-3">
+            Transparansi Data
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-forest)] leading-snug mb-2">
+            Informasi Acuan Harga Pasar vs Estimasi Lokal
+          </h2>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+            Seluruh angka harga merupakan snapshot referensi edukasi untuk membantu perencanaan belanja rumah tangga,
+            bukan transaksi jual-beli atau harga resmi real-time.
+          </p>
+        </div>
+        <div>
+          <a
+            href="#tentang"
+            class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-hover)] text-white text-xs sm:text-sm font-semibold active:scale-95 transition-all"
+          >
+            Lihat Sumber Data
+            <span class="transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl bg-[#F5E8C9] border border-[#E6D4AA] p-6 sm:p-8 flex flex-col justify-between gap-5" style="--reveal-delay: 80ms;">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/80 text-[10px] font-bold uppercase tracking-wider text-[var(--color-ochre)] mb-3">
+            Alat Edukasi Cepat
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-forest)] leading-snug mb-2">
+            Bingung Pilih Sayur Sesuai Kebutuhan Gizi?
+          </h2>
+          <p class="text-sm text-[#5E5238] leading-relaxed">
+            Gunakan fitur pencari rekomendasi berdasarkan kebutuhan gizi harian—seperti zat besi untuk anemia,
+            vitamin A untuk mata, atau serat untuk pencernaan.
+          </p>
+        </div>
+        <div>
+          <a
+            href="#rekomendasi-gizi"
+            class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--color-forest)] hover:bg-[var(--color-forest-deep)] text-white text-xs sm:text-sm font-semibold active:scale-95 transition-all"
+          >
+            Cek Rekomendasi Gizi
+            <span class="transition-transform group-hover:translate-y-0.5">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Artikel & Panduan Populer (dengan foto thumbnail WebP lokal) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+    <div class="reveal flex items-end justify-between gap-4 mb-5">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-1">
+          Bacaan Singkat
+        </p>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+          Artikel & Panduan Populer
+        </h2>
+      </div>
+      <a href="/artikel" class="group text-xs sm:text-sm font-semibold text-[var(--color-forest)] hover:text-[var(--color-terracotta)] whitespace-nowrap inline-flex items-center gap-1 transition-colors">
+        Lihat semua
+        <span class="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+      {articleCards.map((article, idx) => (
+        <a
+          href={`/artikel/${article.id}`}
+          style={`--reveal-delay: ${idx * 80}ms;`}
+          class="reveal group bg-white border border-[var(--color-line)] rounded-2xl overflow-hidden flex flex-col hover:border-[var(--color-terracotta)] hover:-translate-y-1 hover:shadow-[0_18px_32px_-20px_rgba(29,68,51,0.22)] transition-all duration-300"
+        >
+          <div class="aspect-[16/10] bg-[#f3eee4] overflow-hidden border-b border-[var(--color-line)]">
+            <img
+              src={article.resolvedImg.src}
+              alt={article.title}
+              width={article.resolvedImg.width}
+              height={article.resolvedImg.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--color-forest-soft)] text-[10px] font-bold uppercase tracking-wider text-[var(--color-forest)]">
+                {article.category}
+              </span>
+              <span class="text-[11px] text-[var(--color-muted)]">{article.readTime}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-[var(--color-ink)] leading-snug mb-2 group-hover:text-[var(--color-terracotta)] transition-colors">
+              {article.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--color-muted)] leading-relaxed mb-4">
+              {article.excerpt}
+            </p>
+            <span class="mt-auto text-xs font-semibold text-[var(--color-forest)] group-hover:text-[var(--color-terracotta)] inline-flex items-center gap-1 transition-colors">
+              Baca panduan
+              <span class="transition-transform group-hover:translate-x-0.5">→</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. Rekomendasi Sayur Berdasarkan Kebutuhan Gizi (Interaktif Client-Side) -->
+  <section id="rekomendasi-gizi" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 scroll-mt-20">
+    <div class="reveal bg-white border border-[var(--color-line)] rounded-3xl p-6 sm:p-8 shadow-[0_14px_34px_-24px_rgba(29,68,51,0.22)]">
+      <div class="max-w-2xl mb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-1">
+          Pencari Cerdas
+        </p>
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-ink)] mb-1.5">
+          Rekomendasi Sayur Berdasarkan Kebutuhan Gizi
+        </h2>
+        <p class="text-xs sm:text-sm text-[var(--color-muted)]">
+          Masukkan kebutuhan gizi atau pilih salah satu tujuan di bawah untuk melihat sayuran yang cocok dari katalog kami.
+        </p>
+      </div>
+
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 mb-4">
+        {GOAL_CHIPS.map((goal) => (
+          <button
+            type="button"
+            data-goal={goal.query}
+            class="rec-goal-chip px-3.5 py-1.5 text-xs font-medium rounded-full border border-[var(--color-line)] bg-[var(--color-bg)] text-[var(--color-muted)] hover:border-[var(--color-forest)] hover:text-[var(--color-forest)] whitespace-nowrap transition-all cursor-pointer"
+          >
+            {goal.label}
+          </button>
+        ))}
+      </div>
+
+      <form id="rec-form" class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg
+            class="w-4 h-4 text-[var(--color-muted)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+          </svg>
+          <input
+            id="rec-input"
+            type="text"
+            placeholder="Contoh: anemia, imun, kesehatan mata, tulang, serat..."
+            class="w-full h-12 pl-11 pr-4 text-sm bg-[var(--color-bg)] border border-[var(--color-line)] rounded-full focus:outline-none focus:bg-white focus:border-[var(--color-terracotta)] focus:ring-2 focus:ring-[var(--color-terracotta)]/15 transition-all"
+          />
+        </div>
+        <button
+          type="submit"
+          class="h-12 px-7 rounded-full bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-hover)] text-white text-sm font-semibold active:scale-95 transition-all cursor-pointer shrink-0"
+        >
+          Cek Rekomendasi
+        </button>
+      </form>
+
+      <div id="rec-results" class="hidden mt-6 pt-5 border-t border-[var(--color-line)]"></div>
+    </div>
+  </section>
+
+  <!-- 7. Edukasi & Nilai Gizi — 3 Pilar Pastel Earthy -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+    <div class="reveal mb-5">
+      <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+        Edukasi & Nilai Gizi
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--color-muted)] mt-1">
+        Tiga informasi utama yang tersedia pada setiap halaman komoditas Farmarket.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="reveal rounded-2xl bg-[#E3EDE4] border border-[#CEE0D0] p-6 flex flex-col items-start">
+        <span class="w-11 h-11 rounded-2xl bg-white text-[var(--color-forest)] shadow-xs flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c4-4 8-7.5 8-12A8 8 0 0 0 4 10c0 4.5 4 8 8 12Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0-2-2m2 2 2-2" />
+          </svg>
+        </span>
+        <h3 class="text-base font-bold text-[var(--color-forest)] mb-1.5">Kandungan Nutrisi</h3>
+        <p class="text-sm text-[#43574A] leading-relaxed">
+          Ringkasan vitamin, mineral, serat, dan antioksidan alami pada tiap sayuran agar mudah dipahami keluarga.
+        </p>
+      </div>
+
+      <div class="reveal rounded-2xl bg-[#F5E8C9] border border-[#E6D4AA] p-6 flex flex-col items-start" style="--reveal-delay: 70ms;">
+        <span class="w-11 h-11 rounded-2xl bg-white text-[var(--color-ochre)] shadow-xs flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+          </svg>
+        </span>
+        <h3 class="text-base font-bold text-[#6E4910] mb-1.5">Tips Penyimpanan</h3>
+        <p class="text-sm text-[#615235] leading-relaxed">
+          Panduan praktis menyimpan sayuran daun, umbi, dan rempah agar awet lebih lama dan minim limbah dapur.
+        </p>
+      </div>
+
+      <div class="reveal rounded-2xl bg-[#F7E3D7] border border-[#EACDC0] p-6 flex flex-col items-start" style="--reveal-delay: 140ms;">
+        <span class="w-11 h-11 rounded-2xl bg-white text-[var(--color-terracotta)] shadow-xs flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 11h16a8 8 0 0 1-16 0Zm4-4c0-1.5 1-2.5 2-3m4 3c0-1.5 1-2.5 2-3" />
+          </svg>
+        </span>
+        <h3 class="text-base font-bold text-[#7F3413] mb-1.5">Ide Olahan Sehat</h3>
+        <p class="text-sm text-[#6B4A3C] leading-relaxed">
+          Rekomendasi masakan rumahan sederhana supaya sayur tetap lezat dan nutrisi yang sensitif panas lebih terjaga.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Tentang Farmarket & Kredit Tim -->
+  <section id="tentang" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 scroll-mt-20">
+    <div class="reveal bg-white border border-[var(--color-line)] rounded-3xl p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-2">
+          Tentang Farmarket
+        </p>
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-forest)] leading-snug mb-3">
+          Dari Proyek Capstone Menjadi Panduan Sayuran Cepat & Bebas Hambatan
+        </h2>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-3">
+          Farmarket awalnya dikembangkan dalam program SIB Dicoding Cycle 6 dengan tema
+          <strong class="text-[var(--color-ink)]">Green Economy & Green Job</strong>. Versi kedua ini
+          disusun ulang sebagai platform edukasi statis tanpa jeda server, dilengkapi pencarian pintar,
+          daftar simpanan lokal, pencari rekomendasi gizi, artikel panduan, dan pemisahan jelas antara
+          snapshot acuan harga pasar dan estimasi harga sayur lokal.
+        </p>
+        <p class="text-xs text-[var(--color-muted)] leading-relaxed">
+          Catatan data: nilai harga pada versi showcase ini berupa snapshot ilustratif yang siap diganti
+          secara berkala dengan data resmi pemerintah (seperti panel harga pangan atau pemantauan harga pasar daerah).
+        </p>
+      </div>
+
+      <div class="border border-[var(--color-line)] rounded-2xl p-6 bg-[var(--color-bg)]">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-forest)] mb-3">
+          Tim Pengembang Awal · C624-PS147
+        </p>
+        <ul class="space-y-2 text-sm text-[var(--color-ink)]">
+          <li class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--color-line)]/70">
+            <span class="font-medium">Andi Surya</span>
+            <span class="text-xs text-[var(--color-muted)] font-mono">F4796YB056</span>
+          </li>
+          <li class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--color-line)]/70">
+            <span class="font-medium">Nurrahman Aditya Budyanto</span>
+            <span class="text-xs text-[var(--color-muted)] font-mono">F2586YB398</span>
+          </li>
+          <li class="flex items-center justify-between gap-2">
+            <span class="font-medium">Muhammad Rafly Hidayat</span>
+            <span class="text-xs text-[var(--color-muted)] font-mono">F2586YB200</span>
+          </li>
+        </ul>
+        <p class="text-xs text-[var(--color-muted)] mt-4 pt-3 border-t border-[var(--color-line)]">
+          Advisor: <strong class="text-[var(--color-ink)]">Thingkilia Finnatia Husin</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <VegetableModal />
+
+  <script type="application/json" id="vegetables-data" set:html={safeVegJson} />
+  <script type="application/json" id="articles-data" set:html={safeArtJson} />
+  <script src="../scripts/catalog.ts"></script>
+</BaseLayout>
